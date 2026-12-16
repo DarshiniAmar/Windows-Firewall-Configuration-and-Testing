@@ -1,86 +1,80 @@
+
 # Windows Firewall Configuration and Testing
 
-## Objective
+## About the Project
 
-To create and test a firewall rule to block incoming TCP traffic on port 23.
+This project demonstrates how to create, configure, verify, and remove an inbound firewall rule using Windows Defender Firewall in Windows 11.
+
+The practical focuses on blocking incoming TCP traffic on port 23.
 
 ## Tools Used
 
 - Windows 11
-- Windows Defender Firewall
+- Windows Defender Firewall with Advanced Security
 - PowerShell
 
-## Procedure
-
-### Step 1: Open Windows Firewall
-
-Opened Windows Defender Firewall with Advanced Security using `wf.msc`.
-
-### Step 2: View Existing Rules
-
-Selected Inbound Rules and viewed the existing firewall rules.
-
-### Step 3: Create a Firewall Rule
-
-Created a new inbound rule with the following settings:
-
-| Setting | Value |
-| --- | --- |
-| Rule Name | Block Telnet Port 23 |
-| Rule Type | Port |
-| Protocol | TCP |
-| Local Port | 23 |
-| Action | Block the connection |
-| Profiles | Domain, Private, Public |
-
-### Step 4: Verify the Rule
-
-Used PowerShell to check the firewall rule.
-
-Command:
-
-```powershell
-Get-NetFirewallRule -DisplayName "Block Telnet Port 23" | Format-List DisplayName,Enabled,Direction,Action
-```
-
-Result:
-
-- Enabled: True
-- Direction: Inbound
-- Action: Block
-
-### Step 5: Test the Connection
-
-Executed:
-
-```powershell
-Test-NetConnection 127.0.0.1 -Port 23
-```
-
-Result:
+## Repository Structure
 
 ```text
-TcpTestSucceeded : False
+Windows-Firewall-Configuration/
+│
+├── Firewall Configuration/
+│   ├── Commands.md
+│   └── steps.md
+│
+├── Report/
+│   └── report.md
+│
+├── Screenshots/
+│   ├── 1-Windows defender Firewall.png
+│   ├── 2-Inbound rules.png
+│   ├── 3-Rule type.png
+│   ├── 4-Protocol and ports.png
+│   ├── 5-Action.png
+│   ├── 6-Profile.png
+│   ├── 7-Rule Name.png
+│   ├── 8-telnet rule.png
+│   ├── 9-Display rule.png
+│   ├── Display port.png
+│   └── test port.png
+│
+└── README.md
 ```
 
-The connection was unsuccessful.
+## Folder Description
 
-### Step 6: Remove the Firewall Rule
+### 1. Firewall Configuration
 
-Removed the temporary rule using:
+Contains the practical instructions and PowerShell commands.
 
-```powershell
-Remove-NetFirewallRule -DisplayName "Block Telnet Port 23"
-```
+- **Commands.md:** Contains all commands used during the practical.
+- **steps.md:** Explains the step-by-step firewall configuration procedure.
 
-Verified its removal using:
+### 2. Report
 
-```powershell
-Get-NetFirewallRule -DisplayName "Block Telnet Port 23"
-```
+Contains the detailed practical report.
 
-No matching rule was returned.
+- **report.md:** Includes the objective, tools used, firewall rule configuration, procedure, results, and conclusion.
+
+### 3. Screenshots
+
+Contains screenshots captured during the practical.
+
+These screenshots show:
+- Opening Windows Defender Firewall.
+- Viewing existing inbound rules.
+- Selecting the rule type.
+- Configuring TCP protocol and port 23.
+- Selecting the block action.
+- Choosing firewall profiles.
+- Naming and creating the rule.
+- Displaying and verifying the firewall rule.
+- Testing the port connection.
+
+## Result
+
+Successfully created and verified an inbound firewall rule configured to block TCP traffic on port 23. The connection attempt was unsuccessful, and the temporary rule was removed after testing.
 
 ## Conclusion
 
-Successfully created and verified an inbound firewall rule to block TCP traffic on port 23. Tested the connection and removed the temporary rule after completing the practical.
+This practical provided hands-on experience in configuring and managing Windows Firewall rules using the graphical interface and PowerShell.
